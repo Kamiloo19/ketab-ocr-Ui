@@ -90,6 +90,16 @@ if errorlevel 1 goto failed
 echo.
 echo [^>] Pushing branch %BRANCH% ... a GitHub sign-in window may appear the first time.
 git push -u origin "%BRANCH%"
+if not errorlevel 1 goto done
+
+rem The GitHub repository already has commits (for example a LICENSE or README made with it): merge them in.
+echo.
+echo [~] GitHub already has files this folder does not have. Merging them in, then pushing again...
+git fetch origin
+if errorlevel 1 goto failed
+git merge "origin/%BRANCH%" --allow-unrelated-histories --no-edit -X ours -m "Merge files already on GitHub" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01MmtEQMyvx7uSJAzE3KnfgX"
+if errorlevel 1 goto failed
+git push -u origin "%BRANCH%"
 if errorlevel 1 goto failed
 
 :done
