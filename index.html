@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>~*~ کتاب OCR ۹۸ ~*~ داشبورد تبدیل اسکن به متن</title>
+<style>
+  :root{
+    --gray:#c0c0c0; --dark:#808080; --darker:#404040; --white:#ffffff; --navy:#000080; --teal:#008080;
+    --hot:#ff00ff; --lime:#00ff00; --yellow:#ffff00; --cyan:#00ffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:Tahoma,"MS Sans Serif",Geneva,sans-serif; font-size:13px; color:#000;
+    background-color:#000018;
+    background-image:
+      radial-gradient(1px 1px at 12px 18px,#fff,transparent),
+      radial-gradient(1px 1px at 70px 90px,#ffffaa,transparent),
+      radial-gradient(1.5px 1.5px at 140px 40px,#fff,transparent),
+      radial-gradient(1px 1px at 190px 150px,#aaf,transparent),
+      radial-gradient(1px 1px at 40px 170px,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 110px 130px,#ffa,transparent),
+      radial-gradient(1px 1px at 170px 100px,#fff,transparent);
+    background-size:200px 200px;
+    cursor:default;
+  }
+  a{color:var(--cyan)}
+  a:visited{color:#ff80ff}
+  .wrap{width:min(1180px,98vw);margin:0 auto;padding:10px 0 40px}
+
+  /* ---------- header ---------- */
+  .masthead{text-align:center;padding:10px 0 4px}
+  .wordart{
+    font-family:Impact,"Arial Black",Tahoma,sans-serif; font-size:58px; line-height:1.1; margin:0; letter-spacing:1px;
+    background:linear-gradient(180deg,#fff200 0%,#ff8a00 45%,#ff0080 70%,#7a00ff 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(3px 3px 0 #000) drop-shadow(5px 5px 0 #0000ff);
+    transform:perspective(400px) rotateX(12deg);
+  }
+  .sub{color:var(--lime);font-family:"Courier New",monospace;font-size:14px;margin-top:6px}
+  .blink{animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{visibility:hidden}}
+  .rainbow-hr{height:6px;border:0;margin:10px 0;
+    background:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,magenta,red);background-size:200% 100%;
+    animation:slide 3s linear infinite}
+  @keyframes slide{to{background-position:200% 0}}
+  .construction{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    background:repeating-linear-gradient(45deg,#ffd800 0 18px,#000 18px 36px);
+    border:3px ridge #ffd800;padding:4px;margin:8px 0;
+  }
+  .construction span{background:#ffd800;color:#000;font-weight:bold;padding:2px 10px;font-family:"Courier New",monospace}
+  marquee{color:var(--yellow);font-family:"Comic Sans MS","Comic Sans",Tahoma,cursive;font-size:15px;
+    background:#000080;border:2px inset var(--gray);padding:3px 0}
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:200px 1fr 210px;gap:12px;align-items:start;margin-top:10px}
+  @media (max-width:980px){.grid{grid-template-columns:1fr}.side{display:none}}
+
+  /* ---------- win95 widgets ---------- */
+  .win{background:var(--gray);border:2px solid;border-color:var(--white) var(--darker) var(--darker) var(--white);
+    box-shadow:inset 1px 1px 0 #dfdfdf,inset -1px -1px 0 var(--dark);padding:3px;margin-bottom:12px}
+  .title{display:flex;align-items:center;justify-content:space-between;gap:6px;
+    background:linear-gradient(90deg,var(--navy),#1084d0);color:#fff;font-weight:bold;padding:3px 4px 3px 3px;
+    font-size:13px}
+  .title.off{background:linear-gradient(90deg,#808080,#b5b5b5)}
+  .title .ico{margin-left:6px}
+  .tbtns{display:flex;gap:2px;direction:ltr}
+  .tbtns i{width:16px;height:14px;background:var(--gray);color:#000;font:bold 10px/12px "Courier New",monospace;
+    text-align:center;font-style:normal;border:1px solid;border-color:var(--white) var(--darker) var(--darker) var(--white)}
+  .body{padding:10px}
+  .btn{font-family:inherit;font-size:13px;background:var(--gray);color:#000;padding:5px 14px;cursor:pointer;
+    border:2px solid;border-color:var(--white) var(--darker) var(--darker) var(--white);
+    box-shadow:inset -1px -1px 0 var(--dark),inset 1px 1px 0 #dfdfdf;min-width:76px}
+  .btn:active,.btn.down{border-color:var(--darker) var(--white) var(--white) var(--darker);
+    box-shadow:inset 1px 1px 0 var(--dark);padding:6px 13px 4px 15px}
+  .btn:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+  .btn[disabled]{color:var(--dark);text-shadow:1px 1px 0 #fff;cursor:not-allowed}
+  .btn.big{font-size:17px;font-weight:bold;padding:9px 26px}
+  .field{background:#fff;border:2px solid;border-color:var(--dark) var(--white) var(--white) var(--dark);
+    box-shadow:inset 1px 1px 0 var(--darker);font-family:inherit;font-size:13px;padding:3px 5px}
+  fieldset{border:2px groove #fff;padding:8px 10px;margin:0 0 10px}
+  legend{padding:0 4px}
+  label{cursor:pointer}
+  .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+  .muted{color:#404040;font-size:11px}
+
+  /* drop zone */
+  .drop{border:3px dashed #000080;background:#ffffe1;text-align:center;padding:22px 10px;cursor:pointer;
+    transition:background .1s}
+  .drop.hover{background:#ccffcc;border-color:#008000}
+  .drop .floppy{font-size:46px;display:inline-block;animation:spin 4s linear infinite}
+  @keyframes spin{to{transform:rotateY(360deg)}}
+  .drop b{font-size:16px;color:#000080}
+  .filelist{margin:8px 0 0;padding:0;list-style:none;max-height:130px;overflow:auto;background:#fff;
+    border:2px solid;border-color:var(--dark) var(--white) var(--white) var(--dark)}
+  .filelist li{display:flex;justify-content:space-between;gap:8px;padding:2px 6px;border-bottom:1px dotted #ccc}
+  .filelist li:nth-child(odd){background:#f3f3ff}
+  .filelist button{border:0;background:none;color:#a00;cursor:pointer;font-weight:bold}
+
+  /* progress */
+  .progress{height:22px;padding:2px;background:#fff;border:2px solid;
+    border-color:var(--dark) var(--white) var(--white) var(--dark);direction:rtl}
+  .progress div{height:100%;width:0;transition:width .4s;
+    background:repeating-linear-gradient(270deg,var(--navy) 0 10px,transparent 10px 12px)}
+  .progress{position:relative;overflow:hidden}
+  .progress.busy div{position:absolute;top:2px;bottom:2px;height:auto;width:28% !important;transition:none;
+    animation:knight 1.4s ease-in-out infinite alternate}
+  @keyframes knight{from{right:2px}to{right:calc(72% - 2px)}}
+  .dos{background:#000;color:#c0c0c0;font-family:"Lucida Console","Courier New",monospace;font-size:12px;
+    height:130px;overflow:auto;padding:6px;margin-top:8px;direction:ltr;text-align:left;white-space:pre-wrap;
+    border:2px solid;border-color:var(--dark) var(--white) var(--white) var(--dark)}
+  .dos .p{color:var(--lime)}
+  .dos span{display:block}
+  .dos .rtl{direction:rtl;text-align:right}
+
+  /* notepad */
+  .menubar{display:flex;gap:14px;padding:2px 6px;font-size:12px}
+  .menubar u{text-decoration:underline}
+  textarea.notepad{width:100%;height:340px;resize:vertical;font-family:Tahoma,"Courier New",monospace;font-size:14px;
+    line-height:1.9;direction:rtl;white-space:pre-wrap}
+  .dl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .dl a.btn{text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-width:0}
+  .dl a.btn small{color:#404040}
+  .dl a.btn.star{font-weight:bold;outline:2px dashed #ff0000;outline-offset:1px}
+
+  /* history */
+  table.hist{width:100%;border-collapse:collapse;background:#fff;font-size:12px}
+  table.hist th{background:var(--navy);color:#fff;padding:4px;font-weight:bold;border:1px solid #000}
+  table.hist td{border:1px solid #808080;padding:3px 5px;vertical-align:middle}
+  table.hist tr:nth-child(even) td{background:#f0f0ff}
+  table.hist tr.sel td{background:#000080;color:#fff}
+  table.hist tr{cursor:pointer}
+  .badge{display:inline-block;padding:0 6px;font-weight:bold;border:1px solid #000;font-size:11px}
+  .s-done{background:#00ff00}.s-running{background:#ffff00}.s-queued{background:#00ffff}
+  .s-error{background:#ff4040;color:#fff}.s-cancelled{background:#c0c0c0}.s-new{background:#fff}
+
+  /* sidebars */
+  .side .body{font-size:12px}
+  .nav a{display:block;padding:3px 0;color:#0000ee;text-decoration:underline;font-weight:bold}
+  .nav a:visited{color:#551a8b}
+  .new{color:#ff0000;font-weight:bold;font-size:10px}
+  .counter{display:flex;justify-content:center;gap:2px;direction:ltr;margin:6px 0}
+  .counter span{background:#000;color:#ff2020;font:bold 20px/26px "Courier New",monospace;width:18px;text-align:center;
+    border:1px solid #555;text-shadow:0 0 6px #ff0000}
+  .badge88{display:block;width:100%;margin:6px 0;border:2px outset #888;padding:3px 4px;text-align:center;
+    font:bold 10px/1.3 "Verdana",Tahoma,sans-serif}
+  .b1{background:linear-gradient(#000,#333);color:#0f0}
+  .b2{background:linear-gradient(#003,#06c);color:#fff}
+  .b3{background:#ffd800;color:#000}
+  .b4{background:linear-gradient(90deg,#f0f,#0ff);color:#000}
+  .webring{text-align:center;color:#ff0;font-family:"Comic Sans MS",Tahoma,cursive}
+  .footer{text-align:center;color:#c0c0c0;font-size:11px;margin-top:14px;font-family:"Times New Roman",serif}
+  .footer b{color:var(--lime)}
+  .hidden{display:none !important}
+  .err{background:#ffdede;border:1px solid #a00;color:#700;padding:6px;margin-top:8px;white-space:pre-wrap;font-size:12px}
+
+  /* dialog */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:10}
+  .modal .win{width:360px;box-shadow:4px 4px 0 #000}
+  .modal .msg{display:flex;gap:12px;align-items:center;font-size:13px}
+  .modal .msg .big{font-size:34px}
+  .sparkle{position:fixed;pointer-events:none;font-size:14px;z-index:20;animation:fall .9s ease-out forwards}
+  @keyframes fall{to{transform:translateY(40px) scale(.3);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <h1 class="wordart">کتاب OCR ۹۸</h1>
+    <div class="sub">&gt;&gt; اسکن‌ات را بده، متن تحویل بگیر &lt;&lt; <span class="blink">█</span></div>
+  </div>
+  <hr class="rainbow-hr">
+  <marquee scrollamount="5" direction="right">★ ☆ ★ به داشبورد کتاب OCR خوش آمدید! ★ PDF یا عکس اسکن‌شده را بیندازید و TXT، HTML، PDF قابل جستجو، EPUB و جدول CSV تحویل بگیرید ★ همه‌چیز روی همین کامپیوتر اجرا می‌شود — هیچ فایلی به اینترنت نمی‌رود ★ ☆ ★</marquee>
+
+  <div class="grid">
+
+    <!-- ============ right sidebar (first in RTL) ============ -->
+    <aside class="side">
+      <div class="win">
+        <div class="title"><span><span class="ico">📂</span>پیوندها</span><span class="tbtns"><i>x</i></span></div>
+        <div class="body nav">
+          <a href="#upload">» آپلود سند</a>
+          <a href="#result">» نتیجه <span class="new blink">NEW!</span></a>
+          <a href="#history">» تاریخچه کارها</a>
+          <a href="https://github.com/iw4p/ketab-ocr" target="_blank" rel="noopener">» ریپوی گیت‌هاب</a>
+          <a href="https://huggingface.co/iw4p/ketab-ocr" target="_blank" rel="noopener">» صفحهٔ مدل‌ها</a>
+        </div>
+      </div>
+      <div class="win">
+        <div class="title"><span><span class="ico">ℹ️</span>راهنما</span><span class="tbtns"><i>?</i></span></div>
+        <div class="body">
+          <b>PDF</b> ← کل سند به کتاب تبدیل می‌شود.<br><br>
+          <b>عکس صفحه</b> ← هر عکس یک صفحه است. اگر چند صفحهٔ یک سند را جدا اسکن کرده‌اید «همه در یک سند» را بزنید.<br><br>
+          <b>تک‌سطر</b> ← فقط برای عکس یک سطر متن.<br><br>
+          <span class="muted">فقط متن چاپی؛ دست‌خط خوانده نمی‌شود.</span>
+        </div>
+      </div>
+      <div class="webring">
+        ◄ حلقهٔ وب فارسی ►<br>
+        <a href="#" onclick="return false">[قبلی]</a> <a href="#" onclick="return false">[تصادفی]</a> <a href="#" onclick="return false">[بعدی]</a>
+      </div>
+    </aside>
+
+    <!-- ============ main ============ -->
+    <main>
+      <div class="construction"><span>🚧 UNDER CONSTRUCTION — همیشه در حال بهتر شدن! 🚧</span></div>
+
+      <!-- upload -->
+      <section class="win" id="upload">
+        <div class="title"><span><span class="ico">💾</span>آپلود سند — مرحله ۱ از ۳</span><span class="tbtns"><i>_</i><i>□</i><i>x</i></span></div>
+        <div class="body">
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="انتخاب فایل">
+            <div class="floppy">💾</div><br>
+            <b>فایل PDF یا عکس اسکن‌شده را اینجا بکشید و رها کنید</b><br>
+            <span class="muted">یا کلیک کنید تا فایل انتخاب شود — PDF، PNG، JPG، TIFF، BMP، WEBP</span>
+            <input type="file" id="picker" multiple accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.bmp,.webp" hidden>
+          </div>
+          <ul class="filelist hidden" id="filelist"></ul>
+
+          <fieldset style="margin-top:10px">
+            <legend>نوع تبدیل</legend>
+            <div class="row">
+              <label><input type="radio" name="mode" value="auto" checked> هر فایل یک سند جدا</label>
+              <label><input type="radio" name="mode" value="merge"> همه در یک سند (صفحه‌های جدا)</label>
+              <label><input type="radio" name="mode" value="line"> عکس تک‌سطر</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>تنظیمات پیشرفته</legend>
+            <div class="row">
+              <label>صفحات PDF: <input class="field" id="pages" size="12" placeholder="همه — مثلاً 1-5,8" dir="ltr"></label>
+              <label>عنوان: <input class="field" id="title" size="22" placeholder="پیش‌فرض: نام فایل"></label>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <label>مدل خواننده:
+                <select class="field" id="version">
+                  <option value="v8" selected>v8 (پیش‌فرض، دقیق‌تر)</option>
+                  <option value="v3">v3 (برای فونت‌هایی که صفر را ۵ می‌خواند)</option>
+                </select>
+              </label>
+              <label><input type="checkbox" id="english" checked> خواندن سطرهای انگلیسی</label>
+              <label><input type="checkbox" id="sound" checked> 🔊 صدای «تادا!» در پایان</label>
+            </div>
+          </fieldset>
+
+          <div style="text-align:center">
+            <button class="btn big" id="go" disabled>▶ شروع تبدیل</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- progress -->
+      <section class="win" id="progressWin">
+        <div class="title off" id="progTitle"><span><span class="ico">⏳</span>پیشرفت کار — مرحله ۲ از ۳</span><span class="tbtns"><i>_</i><i>x</i></span></div>
+        <div class="body">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <span id="status">منتظر فایل شما… 😴</span>
+            <span id="pct" class="muted"></span>
+          </div>
+          <div class="progress" id="bar"><div></div></div>
+          <div class="dos" id="dos"><span><span class="p" style="display:inline">C:\OCR&gt;</span> ketab-ocr.exe --ready</span><span>Ketab OCR 98 [Version 1.3]</span><span>(C) Persian OCR. All rights reserved.</span></div>
+          <div class="row" style="margin-top:8px;justify-content:flex-end">
+            <button class="btn" id="cancel" disabled>✖ لغو</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- result -->
+      <section class="win" id="result">
+        <div class="title off" id="resTitle"><span><span class="ico">📝</span><span id="resName">Notepad — بدون عنوان</span> — مرحله ۳ از ۳</span><span class="tbtns"><i>_</i><i>□</i><i>x</i></span></div>
+        <div class="menubar"><span><u>ف</u>ایل</span><span><u>و</u>یرایش</span><span><u>ق</u>الب</span><span><u>ر</u>اهنما</span></div>
+        <div class="body" style="padding-top:2px">
+          <textarea class="field notepad" id="text" readonly placeholder="متن استخراج‌شده اینجا نمایش داده می‌شود…"></textarea>
+          <div class="row" style="justify-content:space-between;margin-top:6px">
+            <span class="muted" id="stats"></span>
+            <span>
+              <button class="btn" id="copy" disabled>📋 کپی متن</button>
+              <button class="btn" id="openHtml" disabled>🌐 نمایش HTML</button>
+            </span>
+          </div>
+          <fieldset style="margin-top:10px">
+            <legend>💾 دانلود خروجی‌ها</legend>
+            <div class="dl" id="downloads"><span class="muted">هنوز خروجی‌ای نیست.</span></div>
+          </fieldset>
+        </div>
+      </section>
+
+      <!-- history -->
+      <section class="win" id="history">
+        <div class="title"><span><span class="ico">🗂️</span>تاریخچهٔ کارها</span><span class="tbtns"><i>_</i><i>x</i></span></div>
+        <div class="body">
+          <table class="hist">
+            <thead><tr><th>فایل</th><th>زمان</th><th>صفحات</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+            <tbody id="histBody"><tr><td colspan="5" style="text-align:center">هنوز کاری انجام نشده.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ left sidebar ============ -->
+    <aside class="side">
+      <div class="win">
+        <div class="title"><span><span class="ico">🔢</span>شمارنده</span><span class="tbtns"><i>x</i></span></div>
+        <div class="body" style="text-align:center">
+          اسناد تبدیل‌شده:
+          <div class="counter" id="cDocs"></div>
+          صفحات خوانده‌شده:
+          <div class="counter" id="cPages"></div>
+          <span class="muted">از روز اول تا الان</span>
+        </div>
+      </div>
+      <div class="win">
+        <div class="title"><span><span class="ico">🖥️</span>وضعیت سرور</span><span class="tbtns"><i>x</i></span></div>
+        <div class="body" id="server">
+          <span id="srvDot">🟡</span> <span id="srvText">در حال اتصال…</span>
+        </div>
+      </div>
+      <span class="badge88 b1">ONNX&nbsp;POWERED</span>
+      <span class="badge88 b2">100% OFFLINE</span>
+      <span class="badge88 b3">Made with Notepad</span>
+      <span class="badge88 b4">Best viewed 800×600</span>
+      <span class="badge88 b1">Y2K COMPLIANT ✓</span>
+    </aside>
+  </div>
+
+  <hr class="rainbow-hr">
+  <div class="footer">
+    این صفحه با <b>Netscape Navigator 4.0</b> بهتر دیده می‌شود 🙂 · موتور: <a href="https://github.com/iw4p/ketab-ocr" target="_blank" rel="noopener">ketab-ocr</a> (Apache-2.0)<br>
+    آخرین به‌روزرسانی: <span id="today"></span> · <span class="blink">●</span> روی سیستم شما اجرا می‌شود
+  </div>
+</div>
+
+<div class="modal hidden" id="modal">
+  <div class="win">
+    <div class="title"><span id="mTitle">پیام</span><span class="tbtns"><i>x</i></span></div>
+    <div class="body">
+      <div class="msg"><span class="big" id="mIcon">ℹ️</span><span id="mText"></span></div>
+      <div style="text-align:center;margin-top:14px"><button class="btn" id="mOk">تأیید</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtSize = b => b < 1024 ? b + " B" : b < 1048576 ? (b/1024).toFixed(1) + " KB" : (b/1048576).toFixed(1) + " MB";
+const OK_EXT = /\.(pdf|png|jpe?g|tiff?|bmp|webp)$/i;
+const STATUS = {done:"تمام شد", running:"در حال اجرا", queued:"در صف", error:"خطا", cancelled:"لغو شد", new:"ناتمام"};
+const OUT_INFO = {
+  "book.txt":["📄","متن ساده TXT",true], "text.txt":["📄","متن ساده TXT",true],
+  "book.html":["🌐","صفحهٔ HTML"], "searchable.pdf":["📕","PDF قابل جستجو"],
+  "book.epub":["📚","کتاب EPUB"], "tables.csv":["📊","جدول‌ها (CSV برای اکسل)"]
+};
+
+let files = [];
+let current = null;      // job id shown in progress/result
+let pollTimer = null;
+let lastStatus = null;
+
+$("#today").textContent = new Date().toLocaleDateString("fa-IR");
+
+/* ---------------- dialogs & sounds ---------------- */
+function alert95(text, icon="ℹ️", title="پیام") {
+  $("#mText").textContent = text; $("#mIcon").textContent = icon; $("#mTitle").textContent = title;
+  $("#modal").classList.remove("hidden"); $("#mOk").focus();
+}
+$("#mOk").onclick = () => $("#modal").classList.add("hidden");
+
+function tada() {
+  if (!$("#sound").checked) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [[523.25,0],[659.25,.09],[783.99,.18],[1046.5,.30]].forEach(([f,t]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "square"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, ctx.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(.12, ctx.currentTime + t + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + t + (t > .25 ? .8 : .25));
+      o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 1);
+    });
+  } catch (e) {}
+}
+
+document.addEventListener("click", e => {               // 90s cursor sparkles
+  for (let i = 0; i < 5; i++) {
+    const s = document.createElement("span");
+    s.className = "sparkle"; s.textContent = ["✦","✧","★","*"][i % 4];
+    s.style.color = ["#ff0","#0ff","#f0f","#0f0","#fff"][i];
+    s.style.left = (e.clientX + (Math.random()*30 - 15)) + "px";
+    s.style.top = (e.clientY + (Math.random()*20 - 10)) + "px";
+    document.body.appendChild(s); setTimeout(() => s.remove(), 900);
+  }
+});
+
+/* ---------------- file picking ---------------- */
+const drop = $("#drop"), picker = $("#picker");
+drop.onclick = () => picker.click();
+drop.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); picker.click(); } };
+picker.onchange = () => { addFiles(picker.files); picker.value = ""; };
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("hover"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("hover"); }));
+drop.addEventListener("drop", e => addFiles(e.dataTransfer.files));
+window.addEventListener("dragover", e => e.preventDefault());
+window.addEventListener("drop", e => e.preventDefault());
+
+function addFiles(list) {
+  const bad = [];
+  for (const f of list) {
+    if (!OK_EXT.test(f.name)) { bad.push(f.name); continue; }
+    if (!files.some(x => x.name === f.name && x.size === f.size)) files.push(f);
+  }
+  if (bad.length) alert95("این فایل‌ها پشتیبانی نمی‌شوند:\n" + bad.join("، "), "⚠️", "خطا");
+  renderFiles();
+}
+function renderFiles() {
+  const ul = $("#filelist");
+  ul.classList.toggle("hidden", !files.length);
+  ul.innerHTML = files.map((f, i) =>
+    `<li><span>${/\.pdf$/i.test(f.name) ? "📕" : "🖼️"} ${esc(f.name)} <span class="muted">(${fmtSize(f.size)})</span></span>` +
+    `<button title="حذف" data-i="${i}">✖</button></li>`).join("");
+  ul.querySelectorAll("button").forEach(b => b.onclick = ev => { ev.stopPropagation(); files.splice(+b.dataset.i, 1); renderFiles(); });
+  $("#go").disabled = !files.length;
+  const images = files.filter(f => !/\.pdf$/i.test(f.name)).length;
+  if (images > 1 && files.length === images && document.querySelector('input[name=mode][value=auto]').checked)
+    document.querySelector('input[name=mode][value=merge]').checked = true;
+}
+
+/* ---------------- start a job ---------------- */
+function dos(line, cls="") {
+  const d = $("#dos");
+  d.insertAdjacentHTML("beforeend", `<span class="${cls}">${esc(line)}</span>`);
+  d.scrollTop = d.scrollHeight;
+}
+async function api(method, url, body) {
+  const r = await fetch(url, {method, headers: body ? {"Content-Type":"application/json"} : {}, body: body ? JSON.stringify(body) : undefined});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || ("HTTP " + r.status));
+  return data;
+}
+function upload(jobId, file, onProgress) {
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open("PUT", `/api/jobs/${jobId}/file/${encodeURIComponent(file.name)}`);
+    x.upload.onprogress = e => e.lengthComputable && onProgress(e.loaded / e.total);
+    x.onload = () => x.status < 300 ? resolve() : reject(new Error((JSON.parse(x.responseText || "{}").error) || "upload failed"));
+    x.onerror = () => reject(new Error("اتصال به سرور قطع شد"));
+    x.send(file);
+  });
+}
+
+$("#go").onclick = async () => {
+  if (!files.length) return;
+  const mode = document.querySelector("input[name=mode]:checked").value;
+  if (mode === "line" && files.some(f => /\.pdf$/i.test(f.name)))
+    return alert95("حالت «تک‌سطر» فقط برای عکس است، نه PDF.", "⚠️", "خطا");
+  $("#go").disabled = true;
+  setActive(true);
+  try {
+    const job = await api("POST", "/api/jobs", {
+      mode, pages: $("#pages").value.trim(), title: $("#title").value.trim(),
+      version: $("#version").value, english: $("#english").checked
+    });
+    current = job.id; lastStatus = null;
+    $("#dos").innerHTML = ""; $("#dos").dataset.job = job.id; $("#dos").dataset.n = 0;
+    dos("C:\\OCR> upload " + files.length + " file(s)", "p");
+    const total = files.reduce((s, f) => s + f.size, 0); let doneBytes = 0;
+    for (const f of files) {
+      $("#status").textContent = "در حال آپلود: " + f.name;
+      await upload(job.id, f, p => setBar((doneBytes + p * f.size) / total * 100, "آپلود"));
+      doneBytes += f.size;
+      dos("  ✓ " + f.name, "rtl");
+    }
+    await api("POST", `/api/jobs/${job.id}/start`);
+    dos("C:\\OCR> ketab-ocr --start", "p");
+    files = []; renderFiles();
+    poll();
+  } catch (e) {
+    setActive(false);
+    $("#go").disabled = !files.length;
+    alert95(e.message, "❌", "خطا");
+  }
+};
+$("#cancel").onclick = async () => { if (current) { await api("POST", `/api/jobs/${current}/cancel`).catch(()=>{}); poll(); } };
+
+function setActive(on) {
+  $("#progTitle").classList.toggle("off", !on);
+  $("#cancel").disabled = !on;
+}
+function setBar(p, label) {
+  const bar = $("#bar");
+  bar.classList.toggle("busy", p == null);
+  bar.firstElementChild.style.width = (p == null ? 0 : Math.max(2, Math.min(100, p))) + "%";
+  $("#pct").textContent = p == null ? "" : (label ? label + " " : "") + fa(Math.round(p)) + "٪";
+}
+
+/* ---------------- polling ---------------- */
+async function poll() {
+  clearTimeout(pollTimer);
+  try {
+    const list = await api("GET", "/api/jobs");
+    renderHistory(list.jobs);
+    serverOk(true, list.busy);
+    if (current) await showJob(current);
+    const active = list.jobs.some(j => j.status === "running" || j.status === "queued");
+    pollTimer = setTimeout(poll, active ? 1000 : 5000);
+  } catch (e) {
+    serverOk(false);
+    pollTimer = setTimeout(poll, 3000);
+  }
+}
+function serverOk(ok, busy) {
+  $("#srvDot").textContent = ok ? (busy ? "🟠" : "🟢") : "🔴";
+  $("#srvText").textContent = ok ? (busy ? "مشغول کار…" : "آنلاین و آماده") : "سرور خاموش است! start_dashboard.bat را اجرا کنید";
+}
+
+async function showJob(id) {
+  const j = await api("GET", `/api/jobs/${id}`);
+  const running = j.status === "running" || j.status === "queued";
+  setActive(running);
+  $("#status").textContent = (j.status === "queued" ? "⏳ " : running ? "⚙️ " : j.status === "done" ? "✅ " : "❌ ") + (j.message || STATUS[j.status] || "");
+  if (j.status === "running" && j.total_pages && j.done_pages) setBar(j.done_pages / j.total_pages * 100);
+  else if (running) setBar(null);
+  else if (j.status === "done") setBar(100);
+  else setBar(0);
+  const d = $("#dos");
+  if (d.dataset.job !== id) { d.innerHTML = ""; d.dataset.job = id; d.dataset.n = 0; }
+  const fresh = Math.min((j.log_total || 0) - (+d.dataset.n || 0), (j.log || []).length);
+  if (fresh > 0) j.log.slice(-fresh).forEach(l => dos(l, /[\u0600-\u06FF]/.test(l) ? "rtl" : ""));
+  d.dataset.n = j.log_total || 0;
+  if (lastStatus !== j.status) {
+    if (j.error && j.status === "error") dos("ERROR: " + j.error);
+    if (j.status === "done" && lastStatus && lastStatus !== "done") { tada(); }
+    if (j.status === "error" && lastStatus && lastStatus !== "error") alert95("تبدیل با خطا متوقف شد:\n" + j.error, "❌", "خطا");
+    lastStatus = j.status;
+    renderResult(j);
+  }
+}
+
+function renderResult(j) {
+  const name = j.files[0] || j.id;
+  $("#resName").textContent = (j.files.length > 1 ? name + " + " + fa(j.files.length - 1) + " فایل دیگر" : name);
+  $("#resTitle").classList.toggle("off", j.status !== "done");
+  $("#text").value = j.preview || (j.status === "done" ? "(متنی پیدا نشد)" : "");
+  $("#copy").disabled = !j.preview;
+  const hasHtml = j.outputs.some(o => o.path.endsWith("book.html"));
+  $("#openHtml").disabled = !hasHtml;
+  $("#openHtml").onclick = () => window.open(`/view/${j.id}/${j.outputs.find(o => o.path.endsWith("book.html")).path}`, "_blank");
+  $("#stats").textContent = j.status === "done"
+    ? `${fa(j.chars.toLocaleString())} نویسه · ${fa(j.total_pages)} صفحه · ${fa(Math.round((j.finished - j.started)))} ثانیه`
+    : "";
+  const dl = $("#downloads");
+  if (!j.outputs.length) { dl.innerHTML = '<span class="muted">هنوز خروجی‌ای نیست.</span>'; return; }
+  dl.innerHTML = j.outputs.map(o => {
+    const base = o.path.split("/").pop(), sub = o.path.includes("/") ? o.path.split("/")[0] + " · " : "";
+    const [ico, label, star] = OUT_INFO[base] || ["📎", base];
+    return `<a class="btn ${star ? "star" : ""}" href="/dl/${j.id}/${o.path.split("/").map(encodeURIComponent).join("/")}">${ico} ${esc(sub + label)} <small>${fmtSize(o.size)}</small></a>`;
+  }).join("") + `<a class="btn" href="/dl/${j.id}/all.zip">🗜️ همه با هم (ZIP)</a>`;
+}
+
+$("#copy").onclick = async () => {
+  const t = $("#text");
+  try { await navigator.clipboard.writeText(t.value); } catch (e) { t.select(); document.execCommand("copy"); }
+  $("#copy").textContent = "✔ کپی شد!"; setTimeout(() => $("#copy").textContent = "📋 کپی متن", 1500);
+};
+
+/* ---------------- history & counters ---------------- */
+function renderHistory(jobs) {
+  jobs = jobs.filter(j => j.status !== "new");
+  const done = jobs.filter(j => j.status === "done");
+  counter("#cDocs", done.length);
+  counter("#cPages", done.reduce((s, j) => s + (j.total_pages || 0), 0));
+  const tb = $("#histBody");
+  if (!jobs.length) { tb.innerHTML = '<tr><td colspan="5" style="text-align:center">هنوز کاری انجام نشده.</td></tr>'; return; }
+  tb.innerHTML = jobs.map(j => {
+    const when = new Date(j.created * 1000).toLocaleString("fa-IR", {dateStyle:"short", timeStyle:"short"});
+    const name = (j.title || j.files[0] || "?") + (j.files.length > 1 ? ` (+${fa(j.files.length - 1)})` : "");
+    const pages = j.total_pages ? (j.status === "running" ? fa(j.done_pages) + "/" : "") + fa(j.total_pages) : "—";
+    const acts = [
+      j.status === "done" ? `<a href="/dl/${j.id}/all.zip" onclick="event.stopPropagation()">ZIP</a>` : "",
+      (j.status === "error" || j.status === "cancelled") ? `<a href="#" data-retry="${j.id}">دوباره</a>` : "",
+      (j.status !== "running" && j.status !== "queued") ? `<a href="#" data-del="${j.id}" style="color:#c00">حذف</a>` : ""
+    ].filter(Boolean).join(" | ");
+    return `<tr data-id="${j.id}" class="${j.id === current ? "sel" : ""}"><td>${esc(name)}</td><td>${when}</td><td>${pages}</td>` +
+      `<td><span class="badge s-${j.status}">${STATUS[j.status] || j.status}</span></td><td>${acts}</td></tr>`;
+  }).join("");
+  tb.querySelectorAll("tr[data-id]").forEach(tr => tr.onclick = () => {
+    current = tr.dataset.id; lastStatus = null; $("#dos").dataset.job = ""; poll();
+    $("#result").scrollIntoView({behavior: "smooth"});
+  });
+  tb.querySelectorAll("[data-del]").forEach(a => a.onclick = async e => {
+    e.preventDefault(); e.stopPropagation();
+    if (!confirm("این کار و فایل‌هایش پاک شود؟")) return;
+    await api("DELETE", `/api/jobs/${a.dataset.del}`).catch(err => alert95(err.message, "❌"));
+    if (current === a.dataset.del) { current = null; renderResult({files:[], outputs:[], status:"new", id:""}); }
+    poll();
+  });
+  tb.querySelectorAll("[data-retry]").forEach(a => a.onclick = async e => {
+    e.preventDefault(); e.stopPropagation();
+    current = a.dataset.retry; lastStatus = null;
+    await api("POST", `/api/jobs/${current}/start`).catch(err => alert95(err.message, "❌"));
+    poll();
+  });
+}
+function counter(sel, n) {
+  $(sel).innerHTML = String(n).padStart(6, "0").split("").map(d => `<span>${d}</span>`).join("");
+}
+
+counter("#cDocs", 0); counter("#cPages", 0);
+poll();
+</script>
+</body>
+</html>

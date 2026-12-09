@@ -1,0 +1,16 @@
+# uploads and OCR results stay on your computer
+jobs/
+work/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
